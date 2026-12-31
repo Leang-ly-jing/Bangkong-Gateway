@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:latest
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: payment }
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  

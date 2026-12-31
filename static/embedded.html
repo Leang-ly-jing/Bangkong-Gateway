@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>embedded_page</title>
+  <script src="https://js.stripe.com/endive/stripe.js"></script>
+</head>
+<body>
+  <div id="box"></div>
+  <script src="/web/common.js"></script>
+  <script>
+    (async () => {
+      const stripe = await getStripe();
+      const checkout = await stripe.createEmbeddedCheckoutPage({
+        fetchClientSecret: async () =>
+          (await createPayment({method: 'STRIPE', ui_mode: 'embedded_page'})).client_secret,
+      });
+      checkout.mount('#box');
+    })();
+  </script>
+</body>
+</html>
